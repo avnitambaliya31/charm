@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New Arrival</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="view-all-page">
+
+    <header class="header">
+        <div class="logo">CharmAura</div>
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="cart.html">Cart 🛒 <span id="cartCount">0</span></a>
+        </nav>
+    </header>
+
+    <h2 style="text-align:center;margin:60px 0;">New Arrival</h2>
+
+    <section class="products-wrapper">
+        <div class="products-row" id="productList"></div>
+    </section>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+
+    <script>
+        const productList = document.getElementById("productList");
+
+        products.forEach(p => {
+            productList.innerHTML += `
+      <div class="product-card">
+        <a href="product.html?id=${p.id}">
+          <div class="product-image">
+            <img src="${p.img1}">
+            <img src="${p.img2}" class="img-hover">
+            <button
+  class="quick-add"
+  data-product-id="${p.id}"
+  onclick="quickAdd(event, ${p.id})">
+  ADD TO CART
+</button>
+          </div>
+        </a>
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <p class="price">₹${p.price}</p>
+        </div>
+      </div>
+    `;
+        });
+    </script>
+
+</body>
+
+</html>

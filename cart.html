@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <title>Cart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="logo">CharmAura</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="orders.html">Orders</a>
+      <a href="cart.html">Cart 🛒 <span id="cartCount">0</span></a>
+    </nav>
+  </header>
+
+  <section class="cart-page">
+
+    <h1 class="cart-title">Your Cart</h1>
+
+    <div class="cart-container">
+
+      <!-- LEFT: CART ITEMS -->
+      <div class="cart-items" id="cartItems">
+        <!-- JS renders items here -->
+      </div>
+
+      <!-- RIGHT: SUMMARY -->
+      <!-- <div class="cart-summary">
+  <h3>Order Summary</h3>
+  <p id="total">Total: ₹0</p>
+  <button class="checkout-btn">Proceed to Checkout</button>
+</div> -->
+
+
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+
+       
+
+        <div id="checkoutForm">
+           <div class="address-box">
+
+          <label class="address-label">
+            Full Address
+            <textarea id="fullAddress" placeholder="House no, Street, Area, City, State"></textarea>
+             <span class="error-msg" id="addressError"></span>
+          </label>
+
+          <label class="address-label">
+            Pincode
+            <input id="pincode" type="text" placeholder="6 digit pincode">
+            <span class="error-msg" id="pincodeError"></span>
+          </label>
+
+        </div>
+        <button class="checkout-btn" id="placeOrderBtn">
+          Place Order
+        </button>
+
+        </div>
+       
+
+        <div id="orderSummarySection" style="display:none;">
+ <button class="back-btn" id="backBtn">← Back</button>
+ <div class="summary-row">
+  <span>Order ID</span>
+  <span id="orderId">—</span>
+</div>
+          <div class="summary-row">
+            <span>Items (<span id="itemCount">0</span>)</span>
+            <span id="itemsTotal">₹0</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal">₹0</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="shipping">₹0</span>
+          </div>
+
+          <div class="summary-row">
+            <span>GST (18%)</span>
+            <span id="gst">₹0</span>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="grandTotal">₹0</span>
+          </div>
+
+          <button class="checkout-btn" id="checkoutWhatsappBtn">
+  Proceed to Checkout
+</button>
+
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+
+</body>
+
+</html>

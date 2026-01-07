@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">CHARM</div>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="orders.html" class="active">Orders</a>
+    <a href="cart.html">Cart 🛒 <span id="cartCount">0</span></a>
+  </nav>
+</header>
+
+<section class="orders-page">
+  <h2 class="orders-title">My Orders</h2>
+
+  <div id="ordersList" class="orders-list"></div>
+</section>
+
+<script src="js/cart.js"></script>
+
+<script>
+  const orders = JSON.parse(localStorage.getItem("orders")) || [];
+  const ordersList = document.getElementById("ordersList");
+
+  if (orders.length === 0) {
+    ordersList.innerHTML = "<p class='no-orders'>No orders found.</p>";
+  } else {
+    orders.reverse().forEach(order => {
+      const firstItem = order.items[0]; // show first product image
+
+      ordersList.innerHTML += `
+        <div class="order-card">
+
+          <div class="order-left">
+            <img src="${firstItem.img1}" alt="${firstItem.name}">
+          </div>
+
+          <div class="order-middle">
+            <p class="order-name">${firstItem.name}</p>
+            <p class="order-id">Order ID: <strong>${order.orderId}</strong></p>
+            <p class="order-date">
+              ${new Date(order.date).toLocaleString()}
+            </p>
+          </div>
+
+          <div class="order-right">
+            <p class="order-total">₹${order.total}</p>
+          </div>
+
+        </div>
+      `;
+    });
+  }
+</script>
+
+</body>
+</html>

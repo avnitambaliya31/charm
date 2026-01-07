@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <title>Product</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">CharmAura</div>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="orders.html">Orders</a>
+    <a href="cart.html">Cart 🛒 <span id="cartCount">0</span></a>
+  </nav>
+</header>
+
+<section class="product-details" id="productDetails"></section>
+
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+/* =========================
+   PRODUCT DETAILS WITH IMAGES
+========================= */
+
+const params = new URLSearchParams(window.location.search);
+const id = Number(params.get("id"));
+const p = products.find(x => x.id === id);
+
+document.getElementById("productDetails").innerHTML = `
+  <div class="details-image">
+
+    <!-- MAIN IMAGE -->
+    <img src="${p.img1}" id="mainProductImage">
+
+    <!-- THUMBNAILS -->
+    <div style="display:flex; gap:10px; margin-top:15px;">
+      <img src="${p.img1}" width="60" onclick="changeImage('${p.img1}')">
+      <img src="${p.img2}" width="60" onclick="changeImage('${p.img2}')">
+    </div>
+
+  </div>
+
+  <div class="details-info">
+    <h1>${p.name}</h1>
+    <p class="price">₹${p.price}</p>
+    <p>${p.desc}</p>
+    <button
+  class="quick-add"
+  data-product-id="${p.id}"
+  onclick="quickAdd(event, ${p.id})">
+  ADD TO CART
+</button>
+
+  </div>
+`;
+
+/* IMAGE CHANGE FUNCTION */
+function changeImage(src) {
+  document.getElementById("mainProductImage").src = src;
+}
+</script>
+
+</body>
+</html>

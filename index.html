@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <title>Charm Catalogue</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">CharmAura</div>
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="orders.html">Orders</a>
+            <a href="cart.html">Cart 🛒 <span id="cartCount">0</span></a>
+        </nav>
+    </header>
+
+    <section class="hero hero-slider">
+        <div class="hero-slides">
+            <img src="images/slider/1.png" class="hero-slide active">
+            <img src="images/slider/2.png" class="hero-slide">
+            <img src="images/slider/3.png" class="hero-slide">
+            <img src="images/slider/4.png" class="hero-slide">
+        </div>
+        <div class="hero-dots"></div>
+    </section>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/hero-slider.js"></script>
+    <script src="js/arrival.js"></script>
+    <script src="js/pagination-products.js"></script>
+
+    <section class="new-arrival">
+
+  <div class="new-arrival-title">
+    <span>NEW ARRIVAL</span>
+  </div>
+
+  <div class="products-wrapper">
+
+    <div class="products-viewport">
+      <div class="products-row" id="productList"></div>
+    </div>
+
+    <div class="pagination">
+      <button id="prevBtn" class="premium-btn">‹</button>
+      <span id="pageInfo"></span>
+      <button id="nextBtn" class="premium-btn">›</button>
+    </div>
+
+  </div>
+
+  <div class="arrival-footer">
+   <button class="view-all premium-btn"
+  onclick="location.href='new-arrival.html'">
+  View All
+</button>
+  </div>
+
+</section>
+
+
+    <script>
+        const productList = document.getElementById("productList");
+
+        products.forEach(p => {
+            productList.innerHTML += `
+    <div class="product-card">
+      <a href="product.html?id=${p.id}">
+        <div class="product-image">
+          <img src="${p.img1}">
+          <img src="${p.img2}" class="img-hover">
+          <button class="quick-add"
+        data-product-id="${p.id}"
+        onclick="quickAdd(event, ${p.id})">
+  ADD TO CART
+</button>
+
+        </div>
+      </a>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p class="price">₹${p.price}</p>
+      </div>
+    </div>
+  `;
+        });
+    </script>
+
+    
+</body>
+
+</html>
